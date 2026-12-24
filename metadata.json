@@ -1,0 +1,6 @@
+{
+  "name": "TARGET 90 DAYS",
+  "description": "Offline-first mathematical progression and progress tracking application with decimal-safe calculations across interconnected blocks, IndexedDB persistence, history audit logs, and Excel/PDF reporting.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,300 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-obsidian-950: #0A0E1B;
+  --color-obsidian-900: #0F172A;
+  --color-obsidian-850: #131B2E;
+  --color-obsidian-800: #1B2438;
+  --color-obsidian-700: #263149;
+
+  --color-crimson-700: #9F1239;
+  --color-crimson-600: #B91C1C;
+  --color-crimson-500: #DC2626;
+  --color-crimson-400: #EF4444;
+  --color-crimson-300: #F87171;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    font-family: var(--font-sans);
+    background-color: #0A0E1B;
+    color: #F1F5F9;
+    overscroll-behavior-y: none;
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background-color: #0A0E1B;
+    background-image:
+      radial-gradient(ellipse 65% 55% at 15% 15%, rgba(153, 27, 27, 0.22), transparent 65%),
+      radial-gradient(ellipse 55% 50% at 88% 82%, rgba(136, 19, 55, 0.18), transparent 65%);
+    background-attachment: fixed;
+    color: #F1F5F9;
+    overscroll-behavior-y: none;
+    overflow-x: clip;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0A0E1B;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #2C1D2A;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #4A2436;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-crimson-banner {
+  background:
+    radial-gradient(circle at 86% 42%, rgba(255, 255, 255, 0.08) 0%, transparent 46%),
+    radial-gradient(circle at 12% 85%, rgba(239, 68, 68, 0.28) 0%, transparent 50%),
+    linear-gradient(108deg, #C81E2E 0%, #8E1337 52%, #31091C 100%);
+}
+
+.hero-mesh-overlay {
+  position: absolute;
+  inset: 0;
+  opacity: 0.14;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.28) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.22) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: linear-gradient(90deg, transparent 22%, rgba(0, 0, 0, 0.9) 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 22%, rgba(0, 0, 0, 0.9) 100%);
+}
+
+.hero-orb-accent {
+  position: absolute;
+  right: -60px;
+  top: -70px;
+  width: 280px;
+  height: 280px;
+  border-radius: 9999px;
+  border: 24px solid rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 0 0 28px rgba(255, 255, 255, 0.03);
+}
+
+.surface-panel {
+  background: linear-gradient(180deg, rgba(16, 21, 38, 0.80) 0%, rgba(11, 16, 30, 0.86) 100%);
+  border: 1px solid rgba(90, 38, 56, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 12px 32px -18px rgba(0, 0, 0, 0.78);
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-view-in {
+  animation: fadeSlideIn 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.current-task-card {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 58% 130% at 50% 50%, rgba(220, 38, 38, 0.14), transparent 72%),
+    linear-gradient(180deg, rgba(20, 17, 36, 0.86) 0%, rgba(11, 14, 28, 0.90) 100%);
+  border: 1px solid rgba(220, 38, 38, 0.36);
+  border-left: 4px solid #DC2626;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow:
+    0 16px 36px -22px rgba(220, 38, 38, 0.36),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+  transition: border-color 240ms ease, box-shadow 240ms ease;
+}
+
+.current-task-card:hover {
+  border-color: rgba(248, 113, 113, 0.55);
+  border-left-color: #EF4444;
+  box-shadow:
+    0 18px 42px -20px rgba(220, 38, 38, 0.48),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.09);
+}
+
+.current-task-card--complete {
+  background:
+    radial-gradient(ellipse 58% 130% at 50% 50%, rgba(124, 58, 237, 0.16), transparent 72%),
+    linear-gradient(180deg, rgba(20, 17, 36, 0.86) 0%, rgba(11, 14, 28, 0.90) 100%);
+  border-color: rgba(139, 92, 246, 0.42);
+  border-left-color: #7C3AED;
+  box-shadow:
+    0 16px 36px -22px rgba(124, 58, 237, 0.36),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+}
+
+.current-task-card--complete:hover {
+  border-color: rgba(196, 181, 253, 0.55);
+  border-left-color: #A855F7;
+}
+
+.current-task-stage {
+  position: relative;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent 0%, #000 15%, #000 85%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 15%, #000 85%, transparent 100%);
+}
+
+@keyframes currentTaskGlide {
+  0% {
+    transform: translateX(-34%) scale(0.97);
+    opacity: 0;
+    filter: blur(1.5px);
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  22% {
+    transform: translateX(-10%) scale(1);
+    opacity: 1;
+    filter: blur(0px);
+    animation-timing-function: linear;
+  }
+  78% {
+    transform: translateX(10%) scale(1);
+    opacity: 1;
+    filter: blur(0px);
+    animation-timing-function: cubic-bezier(0.64, 0, 0.78, 0);
+  }
+  100% {
+    transform: translateX(34%) scale(0.97);
+    opacity: 0;
+    filter: blur(1.5px);
+  }
+}
+
+@keyframes currentTaskSheen {
+  0% {
+    transform: translateX(-110%);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.9;
+  }
+  82% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(110%);
+    opacity: 0;
+  }
+}
+
+.current-task-glide {
+  will-change: transform, opacity, filter;
+  animation: currentTaskGlide 10.5s infinite;
+}
+
+@keyframes currentTaskGlideMobile {
+  0% {
+    transform: translateX(-14%) scale(0.97);
+    opacity: 0;
+    filter: blur(1px);
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  22% {
+    transform: translateX(-4%) scale(1);
+    opacity: 1;
+    filter: blur(0px);
+    animation-timing-function: linear;
+  }
+  78% {
+    transform: translateX(4%) scale(1);
+    opacity: 1;
+    filter: blur(0px);
+    animation-timing-function: cubic-bezier(0.64, 0, 0.78, 0);
+  }
+  100% {
+    transform: translateX(14%) scale(0.97);
+    opacity: 0;
+    filter: blur(1px);
+  }
+}
+
+@media (max-width: 640px) {
+  .current-task-stage {
+    mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  }
+
+  .current-task-glide {
+    animation-name: currentTaskGlideMobile;
+  }
+}
+
+.current-task-sheen {
+  position: relative;
+  height: 1px;
+  width: 100%;
+  overflow: hidden;
+  background: linear-gradient(to right, transparent, rgba(239, 68, 68, 0.16), transparent);
+}
+
+.current-task-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 42%;
+  margin: 0 auto;
+  background: linear-gradient(to right, transparent, rgba(248, 113, 113, 0.95), transparent);
+  will-change: transform, opacity;
+  animation: currentTaskSheen 10.5s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+.current-task-card:hover .current-task-glide,
+.current-task-card:hover .current-task-sheen::after {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-view-in,
+  .current-task-glide,
+  .current-task-sheen::after {
+    animation: none;
+    transform: none;
+    filter: none;
+    opacity: 1;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #0f172a !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}

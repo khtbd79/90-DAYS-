@@ -1,0 +1,25 @@
+{
+  "id": "./",
+  "name": "90 DAYS",
+  "short_name": "90 DAYS",
+  "description": "100% offline mathematical progression and progress tracking application.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0A0E1B",
+  "theme_color": "#0A0E1B",
+  "icons": [
+    {
+      "src": "./icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

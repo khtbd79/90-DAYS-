@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="3" y1="2" x2="37" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F43F5E" />
+      <stop offset="48%" stop-color="#DC2626" />
+      <stop offset="100%" stop-color="#580C24" />
+    </linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="26" y2="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.26" />
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.05" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FECACA" stop-opacity="0.82" />
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#FCA5A5" stop-opacity="0.45" />
+    </linearGradient>
+    <linearGradient id="strokeMain" x1="8" y1="10" x2="20" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#FFE4E6" />
+    </linearGradient>
+    <linearGradient id="strokeAccent" x1="20" y1="10" x2="33" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96" />
+      <stop offset="65%" stop-color="#FECACA" stop-opacity="0.88" />
+      <stop offset="100%" stop-color="#FDA4AF" stop-opacity="0.72" />
+    </linearGradient>
+  </defs>
+  <rect x="1.5" y="1.5" width="37" height="37" rx="10" fill="url(#bg)" />
+  <path d="M11.5 1.5H27.5L12.5 38.5H11.5C5.977 38.5 1.5 34.023 1.5 28.5V11.5C1.5 5.977 5.977 1.5 11.5 1.5Z" fill="url(#sheen)" />
+  <rect x="1.5" y="1.5" width="37" height="37" rx="10" stroke="url(#rim)" stroke-width="1.2" />
+  <g>
+    <ellipse cx="26.3" cy="20.1" rx="5.2" ry="8.1" transform="rotate(14 26.3 20.1)" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="2.8" />
+    <path d="M11.4 20.5C9.2 19.6 8.3 16.9 9.5 14.5C10.7 12.1 13.7 11.1 16.1 12.1C18.2 13 19.2 15.2 18.6 17.5L14.3 27.6" stroke="url(#strokeMain)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M21.4 18.3C22.2 14.2 25.1 11.7 28 12.2C29.9 12.6 31.3 14.2 31.6 16.5" stroke="url(#strokeAccent)" stroke-width="3.1" stroke-linecap="round" />
+    <path d="M31.2 21.8C30.4 25.9 27.5 28.4 24.6 27.9C22.7 27.5 21.3 25.8 21 23.5" stroke="url(#strokeMain)" stroke-width="3.1" stroke-linecap="round" />
+    <path d="M19.8 21.4L22.2 19" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.8" stroke-linecap="round" />
+  </g>
+</svg>
