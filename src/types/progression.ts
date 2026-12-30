@@ -159,6 +159,7 @@ export interface WeeklyProgressRow {
 
 export type NavSection =
   | { type: 'dashboard' }
+  | { type: 'roulette' }
   | { type: 'block'; blockNumber: number }
   | { type: 'all-entries' }
   | { type: 'reports' }

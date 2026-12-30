@@ -38,6 +38,7 @@ import { ReportsView } from './components/ReportsView';
 import { HistoryView } from './components/HistoryView';
 import { SettingsView } from './components/SettingsView';
 import { BackupRestoreView } from './components/BackupRestoreView';
+import { RouletteCalculatorView } from './components/RouletteCalculatorView';
 import { RedWatermark } from './components/RedWatermark';
 
 export default function App() {
@@ -460,6 +461,8 @@ export default function App() {
     switch (activeNav.type) {
       case 'dashboard':
         return 'Dashboard';
+      case 'roulette':
+        return '2 Dozen Strategy';
       case 'block': {
         const b = summary.blocks.find((item) => item.blockNumber === activeNav.blockNumber);
         return b
@@ -534,6 +537,12 @@ export default function App() {
               summary={summary}
               onNavigate={setActiveNav}
               onJumpToEntry={handleJumpToEntry}
+              onSetStartingAmount={handleSetStartingAmount}
+            />
+          ) : activeNav.type === 'roulette' ? (
+            <RouletteCalculatorView
+              settings={settings}
+              entries={entries}
               onSetStartingAmount={handleSetStartingAmount}
             />
           ) : activeNav.type === 'block' ? (

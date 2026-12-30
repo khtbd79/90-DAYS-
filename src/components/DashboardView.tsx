@@ -12,7 +12,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, CircleDot } from 'lucide-react';
 import { PageHero } from './PageHero';
 import type {
   AppSettings,
@@ -170,6 +170,13 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-[#1C1120]/75 hover:bg-[#2A192F] border border-white/15 text-white text-xs font-medium transition-colors whitespace-nowrap"
             >
               Reports
+            </button>
+            <button
+              onClick={() => onNavigate({ type: 'roulette' })}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-[#1C1120]/80 hover:bg-[#2D1628] border border-[#FCA5A5]/35 hover:border-[#FCA5A5]/60 text-white text-xs font-semibold transition-colors whitespace-nowrap shadow-lg shadow-black/20"
+            >
+              <CircleDot className="w-3.5 h-3.5 text-[#FCA5A5]" />
+              2 Dozen Strategy
             </button>
           </>
         }

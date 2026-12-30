@@ -8,6 +8,7 @@ import {
   Settings,
   DatabaseBackup,
   Download,
+  CircleDot,
 } from 'lucide-react';
 import type { BlockSummary, NavSection } from '../types/progression';
 import { formatBlockRange } from '../lib/calculator';
@@ -66,6 +67,16 @@ export const Sidebar: React.FC<SidebarProps> = ({
           <span className="flex items-center gap-2.5">
             <LayoutDashboard className="w-4 h-4 shrink-0" />
             Dashboard
+          </span>
+        </button>
+
+        <button
+          onClick={() => handlePick({ type: 'roulette' })}
+          className={navBtnClass(isNavActive({ type: 'roulette' }))}
+        >
+          <span className="flex items-center gap-2.5">
+            <CircleDot className="w-4 h-4 shrink-0 text-[#F87171]" />
+            2 Dozen Strategy
           </span>
         </button>
 

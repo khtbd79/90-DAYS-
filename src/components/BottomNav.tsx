@@ -9,6 +9,7 @@ import {
   Settings,
   DatabaseBackup,
   Download,
+  CircleDot,
 } from 'lucide-react';
 import type { BlockSummary, NavSection } from '../types/progression';
 import { formatBlockRange } from '../lib/calculator';
@@ -138,6 +139,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({ activeNav, onSelect, block
   const isEntriesActive = activeNav.type === 'all-entries';
   const isReportsActive = activeNav.type === 'reports';
   const isMoreActive =
+    activeNav.type === 'roulette' ||
     activeNav.type === 'history' ||
     activeNav.type === 'settings' ||
     activeNav.type === 'backup';
@@ -214,6 +216,17 @@ export const BottomNav: React.FC<BottomNavProps> = ({ activeNav, onSelect, block
             <div className="text-[11px] font-bold tracking-[0.2em] uppercase text-[#FCA5A5] px-1">
               More
             </div>
+            <button
+              onClick={() => handleNavigate({ type: 'roulette' })}
+              className={`w-full flex items-center gap-3 px-4 py-4 rounded-xl border backdrop-blur-sm text-sm font-semibold transition-colors whitespace-nowrap ${
+                activeNav.type === 'roulette'
+                  ? 'bg-[#DC2626]/20 border-[#EF4444]/45 text-white'
+                  : 'bg-[#12182B]/80 border-[#3B2434]/80 text-[#E2E8F0] active:bg-[#1B2238]'
+              }`}
+            >
+              <CircleDot className="w-4 h-4 shrink-0 text-[#F87171]" />
+              2 Dozen Strategy
+            </button>
             <button
               onClick={() => handleNavigate({ type: 'history' })}
               className={`w-full flex items-center gap-3 px-4 py-4 rounded-xl border backdrop-blur-sm text-sm font-semibold transition-colors whitespace-nowrap ${
